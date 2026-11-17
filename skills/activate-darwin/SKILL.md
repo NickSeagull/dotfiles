@@ -121,8 +121,8 @@ Never print credential-helper output containing a real token.
 
 
 `egregorectl` is a Home Manager-owned wrapper under `~/.local/bin` that runs the
-Home Repo's live `bin/egregorectl` with Nix-managed Python. Its canonical skill
-is linked live into both agent skill roots from the Home Repo's
-`.agents/skills/egregorectl`. This keeps added commands and `--help` available
-without rebuilding dotfiles. Verify `egregorectl --help` and both skill links
-after changing the installation; edit CLI behavior and its skill in the Home Repo.
+Home Repo's live `bin/egregorectl` with Nix-managed Python. Shared skills belong
+to egregoreOS under `.agents/skills/`; Pi loads those sources through its
+`pi/shared.json` and `pi/apply.py`. Home Manager does not install shared skill
+content or recreate global skill directories. Verify `egregorectl --help`
+after changing its wrapper. Edit CLI behavior and shared skills in egregoreOS.
