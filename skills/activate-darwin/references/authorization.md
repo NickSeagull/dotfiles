@@ -25,11 +25,12 @@ to update the installed skill. It does not justify replaying unrelated GUI or
 failure tests. Batch validated edits to reduce repeated administrator dialogs;
 never assume a later invocation will reuse cached authorization.
 
-For Easy Move+Resize, Homebrew owns the app, Home Manager starts it at login,
-and nix-darwin writes `userPrefs.ModifierFlags = ALT`. The upstream app reads
-that suite at launch, so restart it after changing the modifier. Its first
-launch requests macOS Accessibility permission; a successful build and launch
-do not establish that mouse dragging works until that permission is granted.
+Option-drag window moving and resizing are intentionally removed. When removing
+a Homebrew GUI helper, remove its cask, login agent and managed preferences
+together. Activation may leave an already-running app or an unlisted cask when
+Homebrew cleanup is disabled. Quit that helper, uninstall only its cask and
+remove its obsolete preference key. Verify both the process and login agent
+are absent after activation.
 
 ## Pending or failed invocation
 
