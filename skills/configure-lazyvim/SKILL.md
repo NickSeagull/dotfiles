@@ -10,11 +10,10 @@ Home Manager owns `nvim/init.lua` and recursively links `config/nvim/lua/`,
 all with `force = true`, so this repository stays the source of truth.
 
 For installation or theme changes, apply
-[configure-app-theme](../configure-app-theme/SKILL.md): Cyberdream default dark
-with scarlet `#FF493D` and upstream cyan `#5EF1FF`.
+[configure-app-theme](../configure-app-theme/SKILL.md), including the explicit
+GitHub Dark exception for Neovim and Ghostty documented in its appearance reference.
 The plugin and LazyVim colorscheme override live in `lua/plugins/theme.lua`;
-the bootstrap's install colorscheme must also prefer Cyberdream. Scarlet UI
-highlights and lualine's normal mode accent preserve upstream syntax colors.
+keep the bootstrap's install colorscheme aligned with that selection.
 After activation, install the newly declared plugin and apply the theme to
 existing Neovim servers through RPC, preserving buffers and sessions.
 
@@ -25,7 +24,7 @@ wrap visually at word boundaries without changing the file's contents.
 Independent checkouts live in `~/Work`. Explorer Git status is scoped to its
 current repository: focus a checkout with `.` to see that repo's changes,
 and use Backspace to go up. Keep `SnacksPickerPathIgnored` at the normal
-Cyberdream foreground so ignored paths remain readable when explicitly shown.
+theme foreground so ignored paths remain readable when explicitly shown.
 
 Show hidden entries in Snacks Explorer by default (`hidden = true`), because
 the user routinely works in `.agents`. Keep `SnacksPickerPathHidden` at the

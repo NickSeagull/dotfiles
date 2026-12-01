@@ -2,5 +2,6 @@
 keybind = cmd+e=unbind
 keybind = cmd+o=unbind
 keybind = cmd+p=unbind
-background-opacity = 0.85
+theme = GitHub Dark
+background-opacity = 1
 font-size = 24
