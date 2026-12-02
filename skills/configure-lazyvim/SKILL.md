@@ -21,6 +21,10 @@ The user prefers long lines to wrap instead of scrolling horizontally. Keep
 `wrap` and `linebreak` enabled in `config/nvim/lua/config/options.lua` so lines
 wrap visually at word boundaries without changing the file's contents.
 
+For spellchecking changes, preserve the user's mixed English, Spanish and Russian
+preference; see [multilingual spelling](references/spelling.md) for dictionary
+ownership and verification.
+
 Independent checkouts live in `~/Work`. Explorer Git status is scoped to its
 current repository: focus a checkout with `.` to see that repo's changes,
 and use Backspace to go up. Keep `SnacksPickerPathIgnored` at the normal

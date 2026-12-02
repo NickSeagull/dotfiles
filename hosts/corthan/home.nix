@@ -107,6 +107,20 @@ in
       source = ../../config/herdr-nvim/config.toml;
       force = true;
     };
+    "nvim/spell/es.utf-8.spl" = {
+      source = pkgs.fetchurl {
+        url = "https://ftp.nluug.nl/pub/vim/runtime/spell/es.utf-8.spl";
+        hash = "sha256-ljY3rJJc+KUb8gf6w5LWtMaXlXEdzC1ICbeIRq42e+M=";
+      };
+      force = true;
+    };
+    "nvim/spell/ru.utf-8.spl" = {
+      source = pkgs.fetchurl {
+        url = "https://ftp.nluug.nl/pub/vim/runtime/spell/ru.utf-8.spl";
+        hash = "sha256-6y0714ogILMLzAp8/r2s6/t6QnWBEU9muIpXeubaxU0=";
+      };
+      force = true;
+    };
     "nvim/init.lua" = {
       text = ''
         require("config.lazy")
