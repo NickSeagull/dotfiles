@@ -3,7 +3,9 @@ name: keyboard-reference
 description: Show this Mac's configured keyboard reference for held-letter modifiers, text navigation and selection, app/window actions, and disable/recovery commands. Use for keyboard or chord cheat-sheet requests.
 ---
 
-Read [the keyboard reference](references/keyboard.md) and return its bindings and
+For the accepted shared Mac and NixOS design, consult [Shared desktop input](../configure-keyboard/references/shared-desktop.md) and its canonical decision. It is not deployed merely because planning is complete. Distinguish requested target bindings from the existing reference below; Kanata remains on both machines, and the Moonlander firmware remains untouched.
+
+For the existing implementation, read [the keyboard reference](references/keyboard.md) and return its bindings and
 recovery commands directly in chat, using compact tables. The user's meaning of
 "keyboard" covers these global Kanata controls. Omit Herdr, Neovim, terminal,
 Raycast, and other app-specific shortcuts unless explicitly requested.

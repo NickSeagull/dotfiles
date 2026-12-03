@@ -1,9 +1,15 @@
 ---
 name: configure-keyboard
-description: Adjust or troubleshoot this dotfiles repo's Kanata keyboard layers, home-row modifiers, app/window actions, persistent disable, services, and macOS permissions. Keep the keyboard-reference skill synchronized when these controls change. Also use when planning changes to the accepted keyboard contract.
+description: Plan, adjust, or troubleshoot keyboard remapping and shared desktop controls in these dotfiles, including Kanata, AeroSpace/Hyprland modes, device firmware boundaries, persistent disable, services, and permissions. Keep the keyboard-reference skill synchronized with implemented controls.
 ---
 
-# Keyboard action layers
+# Keyboard and desktop controls
+
+## Shared desktop planning takes precedence
+
+For the shared Mac and NixOS environment, read [Shared desktop input](references/shared-desktop.md) before the older references below. The accepted target retains Kanata on both machines, preserves Moonlander firmware, and replaces the old action layers with native modal desktop controls. The new dictation contract is toggle-only. These are planning requirements, not claims of deployment. The following sections describe the existing Mac implementation and its recovery until it is migrated.
+
+## Existing Mac implementation
 
 This Mac uses mirrored held-key layers: hold an ordinary typing key, then press an
 action with the opposite hand. Kanata owns input interpretation and native text
@@ -15,7 +21,8 @@ forced Home Manager links. The vocabulary is in the repository's `GLOSSARY.md`.
 | Work | Read |
 | --- | --- |
 | Show the user's keyboard/chord reference | [Keyboard reference skill](../keyboard-reference/SKILL.md) |
-| Bindings, timing, selection, hand rules, or scope | [Accepted contract](references/bindings.md) |
+| Shared desktop planning, migration, modal controls, or device ownership | [Shared desktop input](references/shared-desktop.md) |
+| Existing layers, timing, selection, hand rules, or scope | [Earlier contract](references/bindings.md) |
 | Generator, transport, action runner, services, state, or driver changes | [Mechanisms and ownership](references/mechanisms.md) |
 | Status, recovery, permissions, safe adjustment, or tests | [Operations and verification](references/operations.md) |
 | Avoiding implementation-session mistakes; previous evidence and limits | [Session learnings](references/session-learnings.md) |
