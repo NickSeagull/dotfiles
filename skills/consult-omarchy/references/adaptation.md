@@ -9,6 +9,14 @@ Omarchy is the first reference for workstation decisions in this repository. It 
 - Preserve explicit user choices over upstream defaults, including shell, editor, themes, agent permissions, and excluded tools. Research is not authorization to reopen settled decisions.
 - Keep planning separate from implementation. Documentation changes do not authorize package installation or activation.
 
+## Shared configuration and agent operation
+
+Workstation configuration changes are agent-operated: the user describes the desired outcome, and the agent owns source edits, checks and authorized per-machine activation. Keep physical authorization and destructive-operation gates intact; agent-operated does not mean unattended permission to erase disks or bypass macOS consent.
+
+Express shared desktop behavior once in Nix and translate it through small platform-specific functions into each window manager's native configuration. Update the shared intent for common changes and keep genuine platform exceptions explicit. Use the existing Home Manager serializers and service modules instead of adding a runtime controller. Treat generated files as outputs, not independent configuration sources. Unsupported shared actions must produce an explicit incompatibility to resolve, not silently disappear.
+
+Local skills must route requests to the shared source, explain how to handle platform exceptions, and cover verification, activation and recovery. Update existing owners before adding skills for distinct operations. Write operational instructions against the actual implemented commands and paths; planning requirements do not imply those mechanisms already exist. Verify generated configurations for both platforms and runtime behavior on each affected machine, without treating activation on one as activation on both.
+
 ## Compare behavior
 
 For each candidate, identify its actual command, interaction, dependencies, and platform assumptions. Favor the user's requested modern CLI experience, including Rust tools where suitable, over retaining traditional utilities by habit. A tool's implementation language alone does not establish suitability.
