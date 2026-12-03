@@ -15,7 +15,11 @@ Workstation configuration changes are agent-operated: the user describes the des
 
 Express shared desktop behavior once in Nix and translate it through small platform-specific functions into each window manager's native configuration. Update the shared intent for common changes and keep genuine platform exceptions explicit. Use the existing Home Manager serializers and service modules instead of adding a runtime controller. Treat generated files as outputs, not independent configuration sources. Unsupported shared actions must produce an explicit incompatibility to resolve, not silently disappear.
 
-Local skills must route requests to the shared source, explain how to handle platform exceptions, and cover verification, activation and recovery. Update existing owners before adding skills for distinct operations. Write operational instructions against the actual implemented commands and paths; planning requirements do not imply those mechanisms already exist. Verify generated configurations for both platforms and runtime behavior on each affected machine, without treating activation on one as activation on both.
+Group configuration by workstation feature. Keep each feature's shared intent, platform translations and tests together, with explicit entry points and dependencies. Keep machine definitions focused on identity, hardware and explicit exceptions. Enforce meaningful boundaries and shared-action coverage with deterministic checks rather than relying only on agent instructions. Prefer native Nix module composition over a custom framework.
+
+Local skills must route requests to the owning feature, explain platform exceptions, and cover verification, updates, activation and failure diagnosis. Update existing owners before adding skills for distinct operations. Keep operational references beside the owning skill. Write instructions against actual implemented commands and paths; planning requirements do not imply those mechanisms already exist. Verify generated configurations for both platforms and runtime behavior on each affected machine, without treating activation on one as activation on both.
+
+For update requests, conflict handling and reminders, apply the [agent-operated update policy](agent-operated-updates.md).
 
 ## Compare behavior
 
