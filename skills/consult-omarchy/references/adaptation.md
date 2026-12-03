@@ -21,6 +21,8 @@ Treat references such as Fish or Warp as requests for concrete behavior. Separat
 
 When the user chooses an integration's standard context behavior, inspect and preserve that behavior rather than adding a bespoke context restriction or assuming it reads all terminal data. Describe the data it actually sends. A natural-language command generator that returns editable text is distinct from an agent that executes tools. Preserve the requested edit-before-execution workflow independently of the coding agents' permission policy.
 
+For speech tools, separate dictation into the focused field from meeting capture of microphone and system audio. Verify both platform implementations and declarative packaging independently. A multilingual model's language list does not prove reliable language switching within one utterance; retain mixed-language samples as an execution check. When the user accepts application defaults for retention, preserve those defaults rather than inventing cleanup services or privacy limits. Keep optional capabilities separate from requirements that block migration.
+
 ## Report evidence
 
 Cite the inspected upstream revision and relevant files in the research record or decision ticket. Label proposals as proposals. Verify compatibility before calling a solution portable. Keep source snapshots and session findings outside this durable policy.
