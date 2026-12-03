@@ -8,9 +8,9 @@ description: Configure application themes, fonts, wallpaper and terminal legibil
 Treat theme configuration as part of installing a themeable app. Read
 [Shared workstation appearance](references/shared-appearance.md) for the accepted
 Shades of Purple target, OpenMono Nerd, static NeoHaskell-inspired wallpaper,
-native exceptions and session-local light mode for Termux over SSH. An explicit
-new user choice takes precedence. A single-app request does not authorize
-retheming every app. Planning requests change documentation only.
+native exceptions, the Starship prompt, and session-local light mode for Termux
+over SSH. An explicit new user choice takes precedence. A single-app request
+does not authorize retheming every app. Planning requests change documentation only.
 
 ## Apply the identity
 

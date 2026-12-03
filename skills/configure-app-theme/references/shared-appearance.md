@@ -30,7 +30,15 @@ Use the same static abstract artwork on both hosts, based on the [NeoHaskell her
 
 Manage the accepted asset and its native application through Nix/Home Manager. Preserve this deliberate common choice instead of reinstating old wallpaper artwork or its obsolete enforcement mechanism. No video wallpaper, animated-background application, scheduled rotation or dynamic wallpaper service is required. This supersedes the briefly considered video option.
 
-Use opaque working surfaces, small window gaps, brief animations and no blur or continuous decorative effects. Accept native corner and shadow differences. Make focus and desktop-mode state clearly visible and distinguishable from ordinary typing and error states. The bar's tool, placement, content, notifications and update indicator have their own decision; do not choose them through theming. The prompt's content and layout also remain separate.
+Use opaque working surfaces, small window gaps, brief animations and no blur or continuous decorative effects. Accept native corner and shadow differences. Make focus and desktop-mode state clearly visible and distinguishable from ordinary typing and error states. The bar's tool, placement, content, notifications and update indicator have their own decision; do not choose them through theming.
+
+## Zsh prompt
+
+Use [Starship](https://starship.rs/) in interactive Zsh on both hosts. Manage one shared configuration through Home Manager. Use two left-aligned lines: context above, input below. Keep the repository name and current directory visible when shortening a path. Show the machine running Zsh only over SSH. Omit the usual username.
+
+In Git repositories, show the branch and distinct marks for local changes and conflicts. Omit counts, stash, and ahead or behind status. Use different symbols for Vim insert and normal modes. Display a nonzero exit code separately so switching modes does not hide a failure. Omit language versions, active environments, the clock, and command duration.
+
+Keep the prompt legible in Shades of Purple and the session-local light profile. Make essential signals distinguishable without color. Render without network requests. Check actual responsiveness and rendering in Ghostty, narrow Herdr panes, and SSH. Test mode changes after a failed command, then confirm that opposite light and dark SSH sessions remain independent.
 
 ## Verification boundary
 
