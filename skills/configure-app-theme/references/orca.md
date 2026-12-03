@@ -1,5 +1,10 @@
 # Orca appearance
 
+Historical implementation reference. The shared workstation plan removes Orca;
+this document does not authorize reinstalling or retheming it. If the user later
+requests Orca, apply [Shared workstation appearance](shared-appearance.md)
+rather than restoring the historical palette described below.
+
 Orca is installed through nix-darwin's `homebrew.casks` as
 `stablyai/orca/orca`, with the `stablyai/orca` tap. The pinned Home Manager
 has no Orca module; nixpkgs' `orca` is the GNOME screen reader.

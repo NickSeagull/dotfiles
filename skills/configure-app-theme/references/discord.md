@@ -1,11 +1,15 @@
 # Discord appearance
 
+Historical reference for the official Discord client. The shared workstation
+plan chooses Vesktop instead; inspect that client's supported settings without
+assuming Discord's subscription or customization limits transfer unchanged.
+Use [Shared workstation appearance](shared-appearance.md) for target colors.
+
 Discord owns its appearance through account settings. Its official desktop
-controls are under User Settings → Appearance. Choose Dark for the standing dark
+controls are under User Settings > Appearance. Choose Dark for the fixed dark
 preference when a signed-in session is available. Custom colors require Nitro;
-the editor accepts hex colors and a dark base, but is not a complete Cyberdream
-palette export. Use scarlet `#FF493D` where supported and verify the result before
-claiming a palette match.
+the editor accepts hex colors and a dark base, but is not a complete theme
+export. Verify the supported colors before claiming a palette match.
 
 On a fresh installation, finish installation and launch verification even if
 sign-in prevents access to Appearance. Report the theme limitation. Keep login
