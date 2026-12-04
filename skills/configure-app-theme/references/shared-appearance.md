@@ -30,7 +30,17 @@ Use the same static abstract artwork on both hosts, based on the [NeoHaskell her
 
 Manage the accepted asset and its native application through Nix/Home Manager. Preserve this deliberate common choice instead of reinstating old wallpaper artwork or its obsolete enforcement mechanism. No video wallpaper, animated-background application, scheduled rotation or dynamic wallpaper service is required. This supersedes the briefly considered video option.
 
-Use opaque working surfaces, small window gaps, brief animations and no blur or continuous decorative effects. Accept native corner and shadow differences. Make focus and desktop-mode state clearly visible and distinguishable from ordinary typing and error states. The bar's tool, placement, content, notifications and update indicator have their own decision; do not choose them through theming.
+Use opaque working surfaces, small window gaps, brief animations and no blur or continuous decorative effects. Accept native corner and shadow differences. Make focus and desktop-mode state clearly visible and distinguishable from ordinary typing and error states.
+
+## Shared desktop bar
+
+Use SketchyBar at the top on macOS and Waybar at the top on NixOS. Follow the [macOS-first adaptation policy](../../consult-omarchy/references/adaptation.md#design-shared-desktop-interfaces-on-macos-first): design with SketchyBar and AeroSpace as the reference, then match the layout and interactions in Waybar. Keep the native Mac menu bar on automatic hide. Keep the native Dock on the left at minimum size with automatic hide. Caelestia is not the reference.
+
+Show the active workspace number at the left. Show the desktop mode or submode name only while it is active. Put the clock and pending-update indicator at the right. Omit a permanent tray, window titles, and extra widgets from the initial bar. The mode indicator must be readable where the user is working and must not steal focus. The workspace number refers to the same ten global workspaces, not a separate set per monitor. If the bar offers a workspace selector, selecting a workspace focuses its owning monitor instead of moving it.
+
+Use the same update action on both bars. Opening the indicator shows what is pending without starting an update. The explicit `sysupdate` action starts the update on that machine. Keep last confirmed pending information distinct from a new check that could not verify it. The [update policy](../../consult-omarchy/references/agent-operated-updates.md#notify-without-installing) owns detection and scheduling.
+
+Keep Notification Center and Focus native on macOS. Use SwayNotificationCenter as the dedicated notification daemon on NixOS, separate from Waybar. Provide dismissible recent local history and Do Not Disturb, with keyboard access. Incoming notices do not take focus. Verify that an ordinary notice during fullscreen gaming is recoverable in history without interrupting play. Test the actual macOS menu reveal, notch, monitor changes, and fullscreen behavior instead of assuming it matches Wayland. Preserve SIP, native accessibility, and the standalone app launcher.
 
 ## Zsh prompt
 

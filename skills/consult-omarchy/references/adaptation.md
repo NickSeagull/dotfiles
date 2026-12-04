@@ -9,6 +9,14 @@ Omarchy is the first reference for workstation decisions in this repository. It 
 - Preserve explicit user choices over upstream defaults, including shell, editor, themes, agent permissions, and excluded tools. Research is not authorization to reopen settled decisions.
 - Keep planning separate from implementation. Documentation changes do not authorize package installation or activation.
 
+## Design shared desktop interfaces on macOS first
+
+For bars, indicators, menus, and notification entry points, design the common experience around what macOS can support without removing security or patching the OS. Use macOS as the reference when the two platforms have different capabilities. Port that design to NixOS with its own tools rather than designing a second interface around Linux-only features.
+
+Match the edge and relative placement, information order, visual hierarchy, actions, and keyboard and pointer flows wherever possible. For example, if the Mac uses a top bar with the active workspace at the left and opens updates from the right, put those items and actions in the same places on Linux. An upstream example that puts the Linux bar on the left is not a reason to diverge.
+
+Before proposing a difference, show the capability limit and check whether an alternative preserves the common interaction. Record unavoidable differences as explicit platform exceptions. Verify the same scenarios on both machines; tool choice or matching colors alone do not prove that the interaction matches.
+
 ## Shared configuration and agent operation
 
 Workstation configuration changes are agent-operated: the user describes the desired outcome, and the agent owns source edits, checks and authorized per-machine activation. Keep physical authorization and destructive-operation gates intact; agent-operated does not mean unattended permission to erase disks or bypass macOS consent.
