@@ -34,6 +34,8 @@ does not authorize retheming every app. Planning requests change documentation o
    behavior. For macOS follow [Activate Darwin](../activate-darwin/SKILL.md).
    Resolve the actual flake host rather than assuming a planned rename is live.
    Reload safely and preserve unsaved work.
+5. For shared visual changes, use [Verify workstation appearance](../verify-workstation-appearance/SKILL.md)
+   to compare live screenshots. A local check does not verify the other host.
 
 ## Existing app mechanisms
 

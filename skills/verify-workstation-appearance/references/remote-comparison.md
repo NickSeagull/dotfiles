@@ -1,0 +1,11 @@
+# Compare live workstation screenshots
+
+1. Identify the shared visual behavior under test. Use macOS as the design reference. Check the [accepted appearance and platform exceptions](../../configure-app-theme/references/shared-appearance.md) before treating a native difference as a regression.
+2. Prepare equivalent scenes using test text, applications and display conditions. For example, open a neutral terminal in workspace 3 and enter desktop mode. Compare the workspace number and mode name on the left and the clock and update area on the right. Exit desktop mode on each host to check that the mode label clears. Check keyboard focus separately; a still image cannot show whether it moved.
+3. Capture the local scene and request a fresh screen or window capture from the other host through an authorized private connection. Capture the active graphical session, not a headless substitute. Check the Mac-to-tower and tower-to-Mac paths during rollout. Record the host, active revision, capture time, display and scale for each image. If the remote session, network or capture permission prevents a useful image, record the reason and leave visual parity pending.
+4. Open both images and compare layout, hierarchy, contrast, readable text and the relevant UI states. Compare behavior and perceived size, not raw pixel counts across different display scales. Record any supported platform exception and the result of the check.
+5. Keep screenshots private under ignored `.agents-state/`. Use only the test surface, without credentials, private messages, open work, or other personal content. Do not upload screenshots by default. A capture does not authorize unlocking a session, bypassing native consent, opening a public service, copying private keys, or changing the other host's configuration.
+
+## Document the deployed capture path
+
+For the implementation, verify private transport, host identity, graphical-session selection, permission prompts and image transfer in both directions. Use platform-supported permissions and keep SIP. No remote desktop product, public listener or continuous capture is required. Add the actual commands and prerequisites to this skill only after testing them on both hosts. Test locked or unavailable sessions and failed transfers so an old or blank image cannot count as new evidence.
