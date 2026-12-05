@@ -8,14 +8,14 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Match the installed tower's driver ABI for graphical AppImage wrappers.
+    # Match the installed tower's NixOS and driver ABI.
     nixpkgs-tower.url = "github:NixOS/nixpkgs/dd3cfcafd3168dacca0c76edcb40f60247041ade";
     home-manager-tower.url = "github:nix-community/home-manager/release-26.11";
     home-manager-tower.inputs.nixpkgs.follows = "nixpkgs-tower";
 
   };
 
-  outputs = { nixpkgs, nix-darwin, home-manager, nixpkgs-tower, home-manager-tower, ... }: rec {
+  outputs = { self, nix-darwin, home-manager, nixpkgs-tower, home-manager-tower, ... }: rec {
     darwinConfigurations.djynxx = nix-darwin.lib.darwinSystem {
       modules = [
         ./hosts/djynxx/darwin.nix
@@ -23,10 +23,11 @@
       ];
     };
 
-    nixosConfigurations.uttunul = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.uttunul = nixpkgs-tower.lib.nixosSystem {
+      specialArgs.dotfilesSource = self.outPath;
       modules = [
         ./hosts/uttunul/nixos.nix
-        home-manager.nixosModules.home-manager
+        home-manager-tower.nixosModules.home-manager
       ];
     };
 
@@ -49,13 +50,11 @@
       program = "${packages.aarch64-darwin.desktop-lab}/bin/desktop-lab";
     };
 
-    # Evaluate the tower user profile without taking ownership of its existing GNOME system.
-    homeConfigurations."nick@uttunul" = home-manager-tower.lib.homeManagerConfiguration {
-      pkgs = import nixpkgs-tower {
-        system = "x86_64-linux";
-        config.allowUnfreePredicate = pkg: nixpkgs-tower.lib.getName pkg == "curseforge";
-      };
-      modules = [ ./hosts/uttunul/apps.nix ];
+    checks.x86_64-linux.uttunul-system = import ./hosts/uttunul/system-check.nix {
+      inherit (nixosConfigurations.uttunul) pkgs;
+      tower = nixosConfigurations.uttunul.config;
+      mac = darwinConfigurations.djynxx.config.home-manager.users.nick;
+      expectedKernel = nixosConfigurations.uttunul.pkgs.linuxPackages.kernel;
     };
 
     checks.aarch64-darwin = {
@@ -66,7 +65,7 @@
       };
       workstation-desktop = import ./config/desktop-validation/check.nix {
         inherit (darwinConfigurations.djynxx) pkgs;
-        tower = homeConfigurations."nick@uttunul".config;
+        tower = nixosConfigurations.uttunul.config.home-manager.users.nick;
         mac = darwinConfigurations.djynxx.config.home-manager.users.nick;
       };
       desktop-lab = import ./config/desktop-validation/check.nix {
@@ -76,7 +75,7 @@
       };
       uttunul-apps = import ./hosts/uttunul/apps-check.nix {
         inherit (darwinConfigurations.djynxx) pkgs;
-        tower = homeConfigurations."nick@uttunul".config;
+        tower = nixosConfigurations.uttunul.config.home-manager.users.nick;
         mac = darwinConfigurations.djynxx.config.home-manager.users.nick;
       };
     };

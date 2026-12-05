@@ -4,7 +4,7 @@
 
 For the shared Mac and NixOS environment, use the resolution of [Definir el manejo común de ventanas, escritorios y atajos](https://plane.p.egregore.io/egregore/projects/e4709aa7-c911-4a7b-a9ec-f9eaa2bb905b/issues/47574b92-ac1d-477a-9cc3-7703bf073717/) and accepted amendments. That decision supersedes the earlier instruction to remove Kanata and the old keyboard contract where they conflict. The older references describe the existing implementation until migration, not the target design.
 
-Hyprland is the desktop reference; verify it first in the local `desktop-lab` VM. The physical tower remains on GNOME/GDM, without activation or session changes. Translate to AeroSpace only after verifying Hyprland. Separate source implementation, installed/active generation, and tested behavior; none proves the next.
+Hyprland is the desktop reference; verify it first in the local `desktop-lab` VM. On the tower, deploy through [integrated NixOS and Home Manager](../../consult-omarchy/references/tower-adoption.md) after preflight while keeping GNOME/GDM and the running session. An installed Hyprland session entry does not make Hyprland the active compositor or start its session services under GNOME. Distinguish source, active system generation, active graphical session, and tested input. AeroSpace and Hex remain deferred.
 
 ## Keep input and desktop ownership separate
 
@@ -39,7 +39,7 @@ Check tap versus hold, early overlapping presses, repeat, release cleanup, physi
 translations, including reserved actions. The base still defers launcher, Herdr
 and dictation; the assembled lab profile supplies launcher and Herdr, not dictation.
 Check the assembled Lua and the launcher/Herdr Lua fixtures separately from the
-base map. The [keyboard reference](../../keyboard-reference/references/keyboard.md#hyprland-lab-key-map)
+base map. The [keyboard reference](../../keyboard-reference/references/keyboard.md#hyprland-key-map)
 shows the implemented bindings, not live verification.
 
 The implemented interfaces below name profile commands. Confirm the exact
@@ -50,11 +50,11 @@ build and active generation before treating any command as available:
 | `workstation-apps` | Visible **Aplicaciones** button and Alt+Space return to typing and open Fuzzel's desktop-app search, not a command shell. Fuzzel is the bridge; retain the custom Rust launcher for future work. |
 | `workstation-herdr` | Use Hyprland's single `workstation_show_herdr()` entry point. Reset mode, then focus or start the dedicated terminal (`com.mitchellh.ghostty.herdr`), with Zsh/Foot fallback and repeated-start protection. No session autostart. The regular Ghostty entry opens normal Zsh. |
 | `workstation-notifications` | Access Swaync history and manual Do Not Disturb through the launcher. Do not promise fullscreen behavior until tested. |
-| `workstation-session` | Separate session menu: manual lock, confirmed logout or cancel. Cancel never acts. Test lock and logout only in the synthetic VM, never on a physical session. |
+| `workstation-session` | Separate session menu: manual lock, confirmed logout or cancel. Cancel never acts. Test lock and logout in the synthetic VM by default; disruptive tests in a physical session require specific authorization. |
 | `workstation-desktop-help` | Find the desktop key map through the launcher; it does not change application or Vim mappings. |
 | `workstation-desktop-smoke` | Read-only, sanitized checks. A clean smoke report does not verify physical input or visuals. |
 
-Use the tower's pinned Home Manager `wayland.windowManager.hyprland` with Lua
+Use the tower's pinned, NixOS-integrated Home Manager `wayland.windowManager.hyprland` with Lua
 (`configType = "lua"`, `extraConfig`) and its native systemd hooks. Tie the
 Wayland services to `wayland.systemd.target = "hyprland-session.target"`, not to
 GNOME. The GTK authentication agent (`polkit-gnome.service`) is also scoped to

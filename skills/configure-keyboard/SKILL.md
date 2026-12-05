@@ -7,7 +7,7 @@ description: Plan, adjust, or troubleshoot keyboard remapping and shared desktop
 
 ## Shared desktop planning takes precedence
 
-For the shared Mac and NixOS environment, read [Shared desktop input](references/shared-desktop.md) before the older references below. Start with Hyprland in the local `desktop-lab` VM; leave the physical tower on GNOME/GDM and defer AeroSpace. The implemented lab profile uses native modal controls without enabling Kanata capture or changing Moonlander firmware. Toggle-only dictation is a separate, deferred action. The sections below describe the legacy Mac implementation and its recovery, not the tower controls.
+For the shared Mac and NixOS environment, read [Shared desktop input](references/shared-desktop.md) before the older references below. Test Hyprland first in the local `desktop-lab` VM. For authorized tower activation, follow the [tower adoption runbook](../consult-omarchy/references/tower-adoption.md); preserve GNOME/GDM and open work. AeroSpace remains deferred. The implemented lab profile uses native modal controls without enabling Kanata capture or changing Moonlander firmware. Toggle-only dictation is a separate, deferred action. The sections below describe the legacy Mac implementation and its recovery, not the tower controls.
 
 ## Existing Mac implementation
 

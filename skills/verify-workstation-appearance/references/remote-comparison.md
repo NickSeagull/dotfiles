@@ -1,6 +1,6 @@
 # Compare live workstation screenshots
 
-1. Verify Hyprland in the [local `desktop-lab` VM](../../consult-omarchy/references/desktop-lab.md) first; do not capture the physical tower during this trial. Use the [accepted appearance
+1. Verify Hyprland in the [local `desktop-lab` VM](../../consult-omarchy/references/desktop-lab.md) first. The VM trial captures only the guest; a separate physical capture requires an authorized neutral scene in an already active Hyprland session. Use the [accepted appearance
    and native exceptions](../../configure-app-theme/references/shared-appearance.md).
    Compare against an official Omarchy image, recording the URL, source revision
    or date when available, and limits if its version or scale differs. Source
@@ -8,9 +8,12 @@
 2. Prepare synthetic scenes: empty desktop; Fuzzel with Ghostty and Herdr;
    test terminal plus another app; desktop and resize modes; notification center
    with synthetic text. Verify the mode label clears on return to typing. Capture
-   only prepared surfaces; close only fixtures and restore the prior focus.
+   only authorized neutral scenes; close only fixtures and restore the prior focus.
 3. Have the authorized operator capture new images of the active graphical
-   session, not a headless substitute. Label VM images as guest evidence, not tower or GPU validation. Record host, source revision, active
+   session, not a headless substitute. Do not log out, switch sessions, or start
+   a second compositor for capture. If GNOME is active on the tower, leave the
+   physical Hyprland comparison pending. Label VM images as guest evidence, not
+   tower or GPU validation. Record host, source revision, active
    generation, capture time, resolution, scale, and scenario for each image. If
    access, session state, or permissions prevent capture, leave it unverified.
 4. Open the actual images. Compare hierarchy, alignment, density, focus cues,

@@ -4,8 +4,9 @@ The supervisor owns the VM runtime. Use `hosts/desktop-lab/` for the thin
 `aarch64-linux` NixOS host, using the existing Linux pins and importing the same
 shared desktop feature modules as the tower candidate, with Ghostty, Zsh and
 Herdr. Keep account, storage, display and login choices local to the lab host.
-Exclude tower-only and x86-only apps, personal data and actual credentials. Do
-not activate the physical Mac or tower; the tower stays on GNOME/GDM.
+Exclude tower-only and x86-only apps, personal data and actual credentials.
+This lab workflow does not modify either physical host; use the separate
+[tower adoption runbook](tower-adoption.md) for authorized tower activation.
 
 ## Launcher
 
@@ -45,7 +46,7 @@ provisions no credentials; keep those outside the repository and Nix store.
    the repository and Nix store, and verify the host fingerprint by serial console.
    Do not change host SSH or network services.
 3. Evaluate the shared modules for the lab and tower separately. Build and
-   activate the implementation only in the lab. Inspect the active guest
+   activate the guest candidate in the lab. Inspect the active guest
    generation every time and confirm it matches the build under test. The lab
    uses the native `start-hyprland` entry point; do not suppress its warning
    or change the physical GPU to work around guest rendering limits. With a synthetic

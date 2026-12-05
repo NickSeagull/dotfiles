@@ -11,6 +11,6 @@ description: Investigate Omarchy before asking workstation setup questions or re
 4. Recommend an adaptation before asking the user. Ask together only the material questions that remain unanswered. Accepted choices stay settled unless the user changes them.
 5. Save research snapshots under ignored `.agents-state/docs/`. Record accepted decisions in the effort's canonical tracker, not in this skill. If the source is unavailable or has no relevant solution, state that limit and investigate alternatives.
 
-For the local Hyprland trial, use the [desktop lab runbook](references/desktop-lab.md).
+For local Hyprland trials, use the [desktop lab runbook](references/desktop-lab.md). For an authorized physical `uttunul` deployment, use the [tower adoption runbook](references/tower-adoption.md).
 
 During planning, inspect sources without running their installers or changing workstation configuration. For a staged workstation migration, use the [migration checkpoints](references/migration-checkpoints.md) to separate preparation, activation, handover, and verification.

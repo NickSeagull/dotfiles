@@ -89,12 +89,14 @@ Unassigned keys do nothing inside a layer. Releasing its trigger exits the layer
 Engine/runner failure also restores ordinary input and latches disable. Restarting
 a service does not clear it; use explicit enable after resolving the cause.
 
-## Hyprland lab key map
+## Hyprland key map
 
-This map describes the implemented profile from `config/desktop-input/intent.nix`
-and its lab assembly. Inspect the active generation before treating the map as
-installed; source alone does not establish runtime or physical input coverage. The physical tower stays on GNOME/GDM;
-AeroSpace translation is pending. Hyprland owns these bindings, not Kanata.
+This map describes `config/desktop-input/intent.nix` as selected in the lab and
+in the [tower's integrated profile](../../consult-omarchy/references/tower-adoption.md).
+Check the active generation and compositor before applying it: an installed
+Hyprland profile does not make these bindings available in GNOME. Lab tests do
+not establish physical input coverage. AeroSpace translation remains pending;
+Hyprland owns these bindings, not Kanata.
 
 | From | Key | Action |
 | --- | --- | --- |

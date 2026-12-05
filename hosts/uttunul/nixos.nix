@@ -1,50 +1,42 @@
-{ config, pkgs, ... }:
+{ dotfilesSource, pkgs, ... }:
 {
-  # Candidate architecture. Add measured hardware and an authorized filesystem
-  # layout before building a bootable system.
-  nixpkgs.hostPlatform = "x86_64-linux";
-  system.stateVersion = "26.05";
-  assertions = [
-    {
-      assertion = config.fileSystems ? "/";
-      message = "uttunul: hardware and the authorized root filesystem have not been configured.";
-    }
+  imports = [
+    ./hardware-configuration.nix
+    ./access.nix
+    ./desktop.nix
+    ./home-manager.nix
   ];
 
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
   networking.hostName = "uttunul";
+  time.timeZone = "Atlantic/Canary";
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "es_ES.UTF-8";
+    LC_IDENTIFICATION = "es_ES.UTF-8";
+    LC_MEASUREMENT = "es_ES.UTF-8";
+    LC_MONETARY = "es_ES.UTF-8";
+    LC_NAME = "es_ES.UTF-8";
+    LC_NUMERIC = "es_ES.UTF-8";
+    LC_PAPER = "es_ES.UTF-8";
+    LC_TELEPHONE = "es_ES.UTF-8";
+    LC_TIME = "es_ES.UTF-8";
+  };
+
   users.users.nick = {
     isNormalUser = true;
+    uid = 1000;
+    description = "Nick Seagull";
+    extraGroups = [ "networkmanager" "wheel" ];
     shell = pkgs.zsh;
   };
   programs.zsh.enable = true;
   programs.zsh.enableCompletion = false; # Home Manager owns user completion.
 
-  services = {
-    tailscale.enable = true;
-    openssh = {
-      enable = true;
-      openFirewall = false;
-      settings = {
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-        PermitRootLogin = "no";
-        AllowUsers = [ "nick" ];
-      };
-    };
-  };
-  # Final access policy. Any LAN bootstrap exception belongs to the authorized
-  # installation phase and must be removed after fresh Tailscale SSH works.
-  networking.firewall = {
-    enable = true;
-    interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = config.services.openssh.ports;
-  };
-
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    users.nick = {
-      imports = [ ../../config/development ../../config/ghostty ../../config/nvim ../../config/shell ];
-      home.stateVersion = "26.05";
-    };
-  };
+  environment.etc."nixos".source = dotfilesSource;
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nixpkgs.config.allowUnfree = true;
+  system.stateVersion = "26.11";
 }

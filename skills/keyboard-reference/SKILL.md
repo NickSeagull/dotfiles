@@ -1,11 +1,11 @@
 ---
 name: keyboard-reference
-description: Show the Hyprland lab key map or legacy Mac keyboard reference for held-letter modifiers, text navigation and selection, app/window actions, and disable/recovery commands. Use for keyboard or chord cheat-sheet requests.
+description: Show the Hyprland key map or legacy Mac keyboard reference for held-letter modifiers, text navigation and selection, app/window actions, and disable/recovery commands. Use for keyboard or chord cheat-sheet requests.
 ---
 
 Use [Shared desktop input](../configure-keyboard/references/shared-desktop.md)
-for the Hyprland-first rollout and recovery boundaries. For the lab profile, return
-compact tables from [the Hyprland key map](references/keyboard.md#hyprland-lab-key-map),
+for the Hyprland-first rollout and recovery boundaries. For Hyprland in the lab or on `uttunul`, return
+compact tables from [the Hyprland key map](references/keyboard.md#hyprland-key-map),
 checking against `config/desktop-input/intent.nix` and the selected platform
 translation. Label deferred actions and distinguish source, active generation,
 and behavior tested in session. Do not apply the legacy Mac Kanata chords to

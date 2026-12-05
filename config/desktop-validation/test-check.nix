@@ -8,7 +8,7 @@
   flake ? builtins.getFlake (toString root),
   pkgs ? flake.darwinConfigurations.djynxx.pkgs,
   arm ? null,
-  tower ? flake.homeConfigurations."nick@uttunul".config,
+  tower ? flake.nixosConfigurations.uttunul.config.home-manager.users.nick,
   mac ? flake.darwinConfigurations.djynxx.config.home-manager.users.nick,
   macHomeManager ? flake.inputs.home-manager.outPath,
 }:

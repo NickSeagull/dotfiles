@@ -32,13 +32,13 @@ does not authorize retheming every app. Planning requests change documentation o
    During authorized implementation, activate the integrated system/Home Manager
    generation and verify the running theme, font, legibility and affected session
    behavior. For macOS follow [Activate Darwin](../activate-darwin/SKILL.md).
+   For `uttunul` follow the [tower adoption runbook](../consult-omarchy/references/tower-adoption.md).
    Resolve the actual flake host rather than assuming a planned rename is live.
    Reload safely and preserve unsaved work.
 5. For shared visual changes, use [Verify workstation appearance](../verify-workstation-appearance/SKILL.md)
-   to review the live Hyprland lab result against Omarchy first. Once translated
-   and authorized on physical hosts,
-   capture both active hosts before claiming parity. A local check does not
-   verify the other host.
+   to review the live Hyprland lab result against Omarchy first. After translation,
+   compare authorized neutral scenes from both active physical sessions before
+   claiming parity. An installed desktop or a lab check is not physical visual evidence.
 
 ## Existing app mechanisms
 

@@ -10,6 +10,8 @@ A macOS controller does not establish that it can build Linux artifacts. Verify 
 
 Require authorization of the exact target disk by stable identifier, model, and capacity before destructive phases. Preserve personal files and access. Only public client keys belong in the installer definition. Runtime authentication state stays outside Git, images, and the Nix store.
 
+For the existing `uttunul` installation, follow the [tower adoption runbook](tower-adoption.md), not the installer bootstrap path. Preserve NetworkManager and the source-restricted LAN SSH rule using private runtime data outside Git and the Nix store. Keep `PasswordAuthentication = true` and `PermitRootLogin = "no"` for adoption; do not enable Tailscale or widen TCP port 22 as a substitute. Verify a fresh SSH connection before considering access preserved.
+
 ## Boot, sleep, and wake
 
 Distinguish network availability from graphical login. System network and SSH services can be available before a desktop session starts. Ordinary SSH over Tailscale does not require the separate Tailscale SSH server feature.

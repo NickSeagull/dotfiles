@@ -1,6 +1,6 @@
 # Discord appearance
 
-On the tower, select `config/vesktop/` through its Home Manager app profile.
+On the tower, select `config/vesktop/` through the NixOS-integrated Home Manager profile in `hosts/uttunul/home.nix`.
 Vesktop is the agreed Discord client there. Leave its account, login, and
 native appearance settings app-owned. Do not copy tokens or inject styling
 into Discord content. Keep a working client on the Mac until its separate
