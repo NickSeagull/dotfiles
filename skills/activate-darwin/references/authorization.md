@@ -3,6 +3,21 @@
 Use this when a native authorization dialog is pending or when coordinating a
 change that affects app focus, input capture, or managed skills.
 
+## Build-only checkpoint
+
+When activation is explicitly withheld, build as the regular user with
+`nix build --no-link --no-write-lock-file --print-out-paths .#darwinConfigurations.djynxx.system`.
+Record stdout separately from the active `/run/current-system` path and verify
+both `activate` and `sw/bin/darwin-rebuild` are executable in the new output.
+`--no-link` leaves the existing `result` untouched. Verify the recorded path
+still exists when activation is later authorized; rebuild from the intended
+source if it has been collected. Never substitute the existing `result` link.
+
+For shell cutover, preserve local startup files and history privately before
+replacing forced links. Keep an independent shell and verify a fresh login on
+any SSH path the cutover depends on. A listening socket and a verified host
+key do not establish that the account can log in.
+
 ## Sequence
 
 1. Finish authorized edits, validations and focus-changing GUI checks first.

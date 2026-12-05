@@ -1,0 +1,3 @@
+{
+  homebrew.brews = [ "neovim" ];
+}

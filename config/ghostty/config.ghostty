@@ -1,7 +1,0 @@
-# Let Herdr receive Cmd+E instead of searching the selected text in Ghostty.
-keybind = cmd+e=unbind
-keybind = cmd+o=unbind
-keybind = cmd+p=unbind
-theme = GitHub Dark
-background-opacity = 1
-font-size = 24

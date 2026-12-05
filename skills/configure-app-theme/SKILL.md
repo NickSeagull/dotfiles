@@ -35,7 +35,10 @@ does not authorize retheming every app. Planning requests change documentation o
    Resolve the actual flake host rather than assuming a planned rename is live.
    Reload safely and preserve unsaved work.
 5. For shared visual changes, use [Verify workstation appearance](../verify-workstation-appearance/SKILL.md)
-   to compare live screenshots. A local check does not verify the other host.
+   to review the live Hyprland lab result against Omarchy first. Once translated
+   and authorized on physical hosts,
+   capture both active hosts before claiming parity. A local check does not
+   verify the other host.
 
 ## Existing app mechanisms
 
@@ -48,6 +51,9 @@ not permission to restore their former palettes or reinstall removed apps:
   limitations. Preserve the later decision to use Vesktop instead of Discord.
 - [Orca appearance](references/orca.md): historical profile storage and runtime
   verification, relevant only if Orca is explicitly requested again.
+- [CurseForge on the tower](references/curseforge.md): tower-only application
+  ownership, AppImage graphics compatibility, and live verification without
+  replacing GNOME.
 
 Herdr has custom theme support; inspect its current schema before translating
 colors. Codex stores mutable trust/plugin/onboarding state alongside its theme

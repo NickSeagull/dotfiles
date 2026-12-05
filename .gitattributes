@@ -1,0 +1,2 @@
+# Unified-diff context lines may consist of a required single space.
+config/desktop-bar/waybar-initial-submap.patch whitespace=-blank-at-eol,-blank-at-eof

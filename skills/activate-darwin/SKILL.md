@@ -24,10 +24,12 @@ For Kaset playlist visibility and sidebar behavior, read
 [Kaset library](references/kaset-library.md) before resetting app data or changing
 its Homebrew cask.
 
-Build and inspect the change before requesting elevated execution. From the
-repository, build with `darwin-rebuild build --flake '.#corthan'`. Nix flakes
-ignore untracked files: include newly referenced configuration files in Git's
-view (intent-to-add is sufficient) before building. Preserve unrelated changes.
+Build and inspect the change before requesting elevated execution. Resolve the
+host from `flake.nix` (`djynxx` in the migration source). Nix flakes ignore
+untracked files: include newly referenced configuration files in Git's view
+(intent-to-add is sufficient) before building. Preserve unrelated changes.
+For staged preparation without activation, use the
+[build-only checkpoint](references/authorization.md#build-only-checkpoint).
 
 Tell the user the system authorization dialog is about to appear, then run:
 
@@ -66,7 +68,7 @@ recommends version 6 for it. `home.packages` overrides `pkgs.bartender` to 6.6.2
 with a checksummed archive from `downloads.macbartender.com`; the locked package's
 older `www.macbartender.com` URL returns 404. There is no Bartender Home Manager
 program module. Its unfree
-permission is scoped to Bartender in `hosts/corthan/darwin.nix`. Recheck these
+permission is scoped to Bartender in the Mac's `darwin.nix`. Recheck these
 facts when updating the flake or macOS. Home Manager copies apps into
 `~/Applications/Home Manager Apps`; verify that location as well as system state.
 
@@ -102,7 +104,7 @@ Use the ID returned by Bartender; the example is the separate Codex icon. Confir
 the menu appears. `NSStatusItem VisibleCC codexbar-merged = 0` is normal when
 separate provider icons are in use; do not treat it alone as a visibility fault.
 
-Azure Repos Git authentication is managed in `hosts/corthan/home.nix` for
+Azure Repos Git authentication is managed in the Mac's `home.nix` for
 `https://dev.azure.com` and `https://*.visualstudio.com`. Preserve each host's
 empty credential-helper reset, `useHttpPath`, Bearer capability negotiation,
 and fallback for older Git clients. The helper resolves `az` from

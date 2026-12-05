@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 1920 1080">
+  <title>Canal violeta</title>
+  <desc>Ilustración original generada para este repositorio.</desc>
+  <defs>
+    <radialGradient id="ground" cx="82%" cy="76%" r="78%">
+      <stop stop-color="#292249"/>
+      <stop offset=".62" stop-color="#15142d"/>
+      <stop offset="1" stop-color="#0d0d1d"/>
+    </radialGradient>
+    <linearGradient id="ridge" x1="12%" y1="70%" x2="94%" y2="9%">
+      <stop stop-color="#252143"/>
+      <stop offset=".33" stop-color="#4c2b76"/>
+      <stop offset=".62" stop-color="#683a99"/>
+      <stop offset="1" stop-color="#2d2b55"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="75%" x2="100%" y2="25%">
+      <stop stop-color="#321d56"/>
+      <stop offset=".4" stop-color="#6c338a"/>
+      <stop offset=".72" stop-color="#a24fa8"/>
+      <stop offset="1" stop-color="#643b91"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#633881"/>
+      <stop offset=".48" stop-color="#281838"/>
+      <stop offset="1" stop-color="#0e152b"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#256d89"/>
+      <stop offset=".33" stop-color="#57c8d6"/>
+      <stop offset=".64" stop-color="#a0f1ed"/>
+      <stop offset="1" stop-color="#398fac"/>
+    </linearGradient>
+    <linearGradient id="near" x1="24%" y1="2%" x2="64%" y2="96%">
+      <stop stop-color="#a251a1"/>
+      <stop offset=".28" stop-color="#6e367f"/>
+      <stop offset=".66" stop-color="#3f245d"/>
+      <stop offset="1" stop-color="#221b39"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#735eb2"/>
+      <stop offset=".4" stop-color="#bd79cf"/>
+      <stop offset=".66" stop-color="#e1abea"/>
+      <stop offset="1" stop-color="#906da9"/>
+    </linearGradient>
+    <path id="inner-rim" d="M294 1100 591 809H899L1164 544H1514L1940 285"/>
+    <path id="near-rim" d="M432 1100 629 907H943L1208 642H1541L1940 399"/>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ground)"/>
+
+  <!-- Upper plate: the ridge splits into planar faces, then drops into the channel. -->
+  <path d="M143 1090 497 703H794L1055 425H1434L1940 116V480L1000 850 534 1090Z" fill="#110f24"/>
+  <path d="M169 1100 505 687H803L1063 407H1442L1940 104V285L1514 544H1164L899 809H591L294 1100Z" fill="url(#ridge)"/>
+  <path d="M803 687 1063 407 1164 544 899 809Z" fill="url(#fold)"/>
+  <path d="M1442 407 1940 104V285L1514 544Z" fill="url(#fold)"/>
+  <path d="M169 1100 505 687H803L1063 407H1442L1940 104" fill="none" stroke="url(#edge)" stroke-width="3" opacity=".55"/>
+  <path d="M803 687 899 809M1063 407 1164 544M1442 407 1514 544" fill="none" stroke="url(#edge)" stroke-width="2" opacity=".65"/>
+
+  <!-- A wide filled bed, darkened by the upper wall, not a neon line. -->
+  <path d="M294 1100 591 809H899L1164 544H1514L1940 285V399L1541 642H1208L943 907H629L432 1100Z" fill="url(#water)"/>
+  <path d="M294 1100 591 809H899L1164 544H1514L1940 285V308L1522 566H1173L908 831H600L326 1100Z" fill="url(#wall)"/>
+  <path d="M326 1100 600 831H908L1173 566H1522L1940 308V318L1525 576H1177L912 841H604L340 1100Z" fill="#162642" opacity=".44"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inner-rim" fill="none" stroke="url(#edge)" stroke-width="3"/>
+
+  <!-- Lower plate: cyan spill on the lip, then broad magenta planes in shade. -->
+  <path d="M432 1100 629 907H943L1208 642H1541L1940 399V1100Z" fill="url(#near)"/>
+  <path d="M432 1100 629 907H943L1208 642H1541L1940 399V415L1546 655H1214L949 920H635L451 1100Z" fill="url(#edge)" opacity=".65"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#near-rim" fill="none" stroke="#b4eaf3" stroke-width="2" opacity=".7"/>
+  <path d="M943 907 1208 642 1280 735 1066 950 1005 1100H923L1000 944Z" fill="#442359" opacity=".32"/>
+  <path d="M1541 642 1940 399V462L1607 678 1450 885H1410Z" fill="#c563ad" opacity=".13"/>
+</svg>

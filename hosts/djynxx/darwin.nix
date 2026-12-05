@@ -1,8 +1,13 @@
 { lib, ... }:
 {
-  imports = [ ../../config/keyboard ];
+  imports = [ ../../config/keyboard ../../config/nvim/darwin.nix ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+  networking = {
+    hostName = "djynxx";
+    computerName = "djynxx";
+    localHostName = "djynxx";
+  };
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "bartender";
 
   # Determinate manages Nix, its daemon, and /etc/nix/nix.conf.
@@ -15,10 +20,6 @@
   homebrew = {
     enable = true;
     taps = [ "sozercan/repo" "stablyai/orca" ];
-    brews = [
-      "direnv"
-      "neovim"
-    ];
     casks = [
       "azure-cli"
       "codexbar"

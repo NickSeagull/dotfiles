@@ -1,5 +1,7 @@
 # Keyboard reference
 
+## Legacy Mac remapper
+
 Hold the first key for **170 ms**, then press the action key with the opposite
 hand. Tapping types the ordinary character. Another key before the threshold
 cancels that hold until release, except another home-row modifier can join a
@@ -86,3 +88,35 @@ Unassigned keys do nothing inside a layer. Releasing its trigger exits the layer
 
 Engine/runner failure also restores ordinary input and latches disable. Restarting
 a service does not clear it; use explicit enable after resolving the cause.
+
+## Hyprland lab key map
+
+This map describes the implemented profile from `config/desktop-input/intent.nix`
+and its lab assembly. Inspect the active generation before treating the map as
+installed; source alone does not establish runtime or physical input coverage. The physical tower stays on GNOME/GDM;
+AeroSpace translation is pending. Hyprland owns these bindings, not Kanata.
+
+| From | Key | Action |
+| --- | --- | --- |
+| Typing | Alt+Enter | Enter desktop mode |
+| Any mode | Alt+Space | Back to typing, then open Fuzzel desktop apps (also **Aplicaciones** in the bar) |
+| Any mode | Alt+Shift+Space | Back to typing, then show or start dedicated Herdr |
+| Any mode | Alt+Shift+Escape | Non-terminating desktop escape; return to typing |
+| Desktop or submode | Escape | Return to typing; Escape stays ordinary in typing |
+| Desktop | H/J/K/L | Focus left/down/up/right |
+| Desktop | Shift+H/J/K/L | Move window left/down/up/right |
+| Desktop | 1-9, 0 | Focus global workspace 1-9, 10 |
+| Desktop | Tab | Previous workspace |
+| Desktop | T / F / Shift+F / Q | Float toggle / maximize / fullscreen / close window |
+| Desktop | R / W / Shift+W / M / S | Enter resize / move / send / monitor / workspace submode |
+| Resize | H/J/K/L | Shrink width / grow height / shrink height / grow width |
+| Resize | Enter | Return to desktop mode |
+| Move or send | 1-9, 0 / H/J/K/L | Transfer window to workspace 1-10 or directional monitor; move follows, send stays |
+| Monitor | H/J/K/L | Focus directional monitor |
+| Workspace | H/J/K/L | Transfer workspace to directional monitor |
+
+Alt+F10 dictation is reserved, not wired in this rollout. The modal catchall
+suppresses unassigned keys in Hyprland, not in ordinary typing. The intended
+physical Kanata bypass for input capture is distinct from desktop escape and is
+not a Hyprland binding. See [independent recovery](../../configure-keyboard/references/shared-desktop.md#independent-desktop-recovery-for-an-authorized-rehearsal)
+for compositor and AeroSpace limits.

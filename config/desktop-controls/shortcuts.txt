@@ -1,0 +1,26 @@
+DESDE CUALQUIER MODO
+
+Alt + Espacio            Abrir Aplicaciones y volver a escritura
+Alt + Mayús + Espacio    Mostrar Herdr y volver a escritura
+Alt + Mayús + Esc        Volver a escritura sin cerrar nada
+Esc                      Salir del modo activo; en escritura pasa a la app
+
+MODO ESCRITORIO
+
+Alt + Intro               Entrar al modo escritorio desde escritura
+h / j / k / l             Enfocar ventana: izquierda / abajo / arriba / derecha
+Mayús + h / j / k / l     Mover ventana en esa dirección
+1-9 / 0                   Ir al escritorio 1-9 / 10
+Tab                       Volver al escritorio anterior
+t / f / Mayús + f / q     Flotar / maximizar / pantalla completa / cerrar ventana
+
+SUBMODOS (desde el modo escritorio)
+
+r         Redimensionar con h/j/k/l; Intro vuelve al modo escritorio
+w         Mover ventana y seguirla: 1-9/0 a escritorio, h/j/k/l a monitor
+Mayús+w   Enviar ventana sin seguirla: mismas teclas que en Mover
+m         Enfocar monitor con h/j/k/l
+s         Trasladar el escritorio actual a otro monitor con h/j/k/l
+
+Mover, Enviar, Monitor y Trasladar vuelven al modo escritorio tras la acción.
+Pulsa Esc para volver a escribir. Haz clic en una ventana para enfocarla.

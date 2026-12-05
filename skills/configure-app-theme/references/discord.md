@@ -1,5 +1,11 @@
 # Discord appearance
 
+On the tower, select `config/vesktop/` through its Home Manager app profile.
+Vesktop is the agreed Discord client there. Leave its account, login, and
+native appearance settings app-owned. Do not copy tokens or inject styling
+into Discord content. Keep a working client on the Mac until its separate
+Vesktop cutover is verified.
+
 Historical reference for the official Discord client. The shared workstation
 plan chooses Vesktop instead; inspect that client's supported settings without
 assuming Discord's subscription or customization limits transfer unchanged.

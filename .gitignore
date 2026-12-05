@@ -1,3 +1,5 @@
 /result
 /result-*
 /.agents-state/
+__pycache__/
+*.py[cod]

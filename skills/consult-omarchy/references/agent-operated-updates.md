@@ -26,6 +26,12 @@ Detection must account for shared repository changes and available dependency up
 
 The user chose this pending-update behavior instead of a weekly elapsed-time reminder. Periodic checks do not authorize periodic installation.
 
+### One-shot detector
+
+`python3 config/sysupdate/detect.py --repo <checkout>` is the detection-only entry point (Python 3, Git and Nix with flakes enabled). It emits one JSON object with independent `git` and `dependencies` results: `available`, `current`, or `unknown` with a non-sensitive reason. Consumers must not clear the last confirmed pending state on `unknown`. A concurrent check returns `unknown` with `check-in-progress`; it does not queue another probe.
+
+The Git probe compares the public `origin` main tip against local `HEAD` without fetching into the checkout. The dependency probe uses the committed `flake.nix` and `flake.lock` from that same `HEAD`, not uncommitted edits. This dotfiles flake resolves its inputs without a checkout copy. Nix writes its candidate lock and uses a fresh discovery cache in a temporary directory, so an input refresh without network verification cannot reuse stale discovery metadata. `current` refers only to the queried sources, not the running system. This entry point neither installs nor schedules checks.
+
 ## Stop on failure
 
 If an update fails, stop and retain enough non-sensitive error context for a later agent repair requested by the user. Do not add automatic rollback, coordinated rollback across machines, or a bespoke recovery subsystem. This does not require disabling Nix's existing generations or deleting recovery information.

@@ -2,6 +2,9 @@
 
 Run repository commands from the working dotfiles root. Inspect current source
 and status; the previous session's store paths and process IDs are not reusable.
+These operations apply to the legacy Mac remapper. For the Hyprland implementation, use
+[Shared desktop input](shared-desktop.md#verify-the-implementation-in-the-lab);
+do not run the Mac remapper commands to diagnose a Hyprland submap.
 
 ## Status and recovery
 

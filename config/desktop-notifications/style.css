@@ -1,0 +1,80 @@
+/* Shades of Purple: editor ground for cards, dark chrome for the center. */
+.control-center {
+  background: #1e1e3f;
+  color: #ffffff;
+  border: 1px solid #6943aa;
+  box-shadow: none;
+}
+
+.control-center-list .notification-group,
+.control-center-list .notification-row {
+  background: transparent;
+}
+
+.notification-row .notification-background .notification,
+.notification-group.collapsed .notification-row .notification {
+  background: #2d2b55;
+  border: 1px solid #6943aa;
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: #ff628c;
+}
+
+.notification-row .notification-background .notification .notification-default-action:hover,
+.notification-group.collapsed:hover .notification-row:not(:only-child) .notification {
+  background: #3b386b;
+}
+
+.notification-row .notification-background .notification .summary,
+.notification-row .notification-background .notification .body,
+.notification-row .notification-background .notification .time {
+  color: #ffffff;
+}
+
+.control-center .control-center-list-placeholder {
+  color: #d3cff2;
+  opacity: 1;
+}
+
+.widget-title > label {
+  color: #fad000;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.widget-dnd label {
+  font-size: 15px;
+}
+
+.widget-title > button,
+.widget-dnd switch,
+.notification-row .notification-background .notification .notification-action > button,
+.close-button {
+  background: #3b386b;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.widget-title > button:hover,
+.notification-row .notification-background .notification .notification-action > button:hover,
+.close-button:hover {
+  background: #6943aa;
+}
+
+.widget-dnd switch:checked {
+  background: #fad000;
+}
+
+.widget-dnd switch:checked slider {
+  background: #1e1e3f;
+}
+
+.control-center button:focus,
+.control-center switch:focus,
+.control-center-list .notification-group:focus,
+.control-center .notification-row:focus {
+  outline: 2px solid #fad000;
+  outline-offset: -2px;
+}

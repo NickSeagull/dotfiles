@@ -7,7 +7,7 @@ description: Plan, adjust, or troubleshoot keyboard remapping and shared desktop
 
 ## Shared desktop planning takes precedence
 
-For the shared Mac and NixOS environment, read [Shared desktop input](references/shared-desktop.md) before the older references below. The accepted target retains Kanata on both machines, preserves Moonlander firmware, and replaces the old action layers with native modal desktop controls. The new dictation contract is toggle-only. These are planning requirements, not claims of deployment. The following sections describe the existing Mac implementation and its recovery until it is migrated.
+For the shared Mac and NixOS environment, read [Shared desktop input](references/shared-desktop.md) before the older references below. Start with Hyprland in the local `desktop-lab` VM; leave the physical tower on GNOME/GDM and defer AeroSpace. The implemented lab profile uses native modal controls without enabling Kanata capture or changing Moonlander firmware. Toggle-only dictation is a separate, deferred action. The sections below describe the legacy Mac implementation and its recovery, not the tower controls.
 
 ## Existing Mac implementation
 
@@ -76,11 +76,11 @@ skill and verify the installed reference matches the repository.
    chord execution. Do not force a reboot/logout for evidence.
 
 Use Kanata with its matching signed Karabiner virtual driver, not Karabiner's
-mapping engine or Goku. The deployed target is macOS; Linux/Windows deployment is
-out of scope. Preserve Raycast on Command+Space, Ghostty/Herdr Command+E/Command+O,
+mapping engine or Goku. These legacy remapper and driver instructions apply only to macOS, not the tower rollout. Preserve Raycast on Command+Space, Ghostty/Herdr Command+E/Command+O,
 and the separate Moom/manual-placement preference. No automatic tiling, Mission
 Control bindings, arbitrary simultaneous-letter chords, or sequential leader
-workflow is part of the accepted starter scope. The user can explicitly amend it.
+workflow is part of the legacy Mac starter scope. The shared desktop contract
+above supersedes those legacy scope limits where they conflict. The user can explicitly amend it.
 
 When invoked through Wayfinder, distinguish planning from authorized execution.
 The [planning map](https://plane.p.egregore.io/egregore/projects/e4709aa7-c911-4a7b-a9ec-f9eaa2bb905b/issues/d4071ffd-1238-4f47-bc7d-f573f2260f7e/)

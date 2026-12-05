@@ -9,11 +9,19 @@ Omarchy is the first reference for workstation decisions in this repository. It 
 - Preserve explicit user choices over upstream defaults, including shell, editor, themes, agent permissions, and excluded tools. Research is not authorization to reopen settled decisions.
 - Keep planning separate from implementation. Documentation changes do not authorize package installation or activation.
 
-## Design shared desktop interfaces on macOS first
+## Design the desktop on Hyprland first
 
-For bars, indicators, menus, and notification entry points, design the common experience around what macOS can support without removing security or patching the OS. Use macOS as the reference when the two platforms have different capabilities. Port that design to NixOS with its own tools rather than designing a second interface around Linux-only features.
+For this rollout, Hyprland is the reference for discoverable apps, orientation,
+keyboard and pointer flows, and visible modes. Verify it in the local ARM lab before
+translating the common interaction to AeroSpace and SketchyBar. Preserve native
+macOS capabilities and security; match the relative placement and interaction
+where supported rather than copying platform internals.
 
-Match the edge and relative placement, information order, visual hierarchy, actions, and keyboard and pointer flows wherever possible. For example, if the Mac uses a top bar with the active workspace at the left and opens updates from the right, put those items and actions in the same places on Linux. An upstream example that puts the Linux bar on the left is not a reason to diverge.
+Inspect the relevant app search, bar and keyboard paths in a resolved official
+Omarchy revision. Transfer discoverability, hierarchy and accessibility; do not
+copy Quickshell, its dock, widgets, blur, preload or distribution automation.
+Use visible **Aplicaciones** and Fuzzel as a bridge to desktop apps while
+retaining the custom Rust launcher for future work.
 
 Before proposing a difference, show the capability limit and check whether an alternative preserves the common interaction. Record unavoidable differences as explicit platform exceptions. Verify the same scenarios on both machines; tool choice or matching colors alone do not prove that the interaction matches.
 
@@ -23,7 +31,17 @@ Workstation configuration changes are agent-operated: the user describes the des
 
 Express shared desktop behavior once in Nix and translate it through small platform-specific functions into each window manager's native configuration. Update the shared intent for common changes and keep genuine platform exceptions explicit. Use the existing Home Manager serializers and service modules instead of adding a runtime controller. Treat generated files as outputs, not independent configuration sources. Unsupported shared actions must produce an explicit incompatibility to resolve, not silently disappear.
 
-Group configuration by workstation feature. Keep each feature's shared intent, platform translations and tests together, with explicit entry points and dependencies. Keep machine definitions focused on identity, hardware and explicit exceptions. Enforce meaningful boundaries and shared-action coverage with deterministic checks rather than relying only on agent instructions. Prefer native Nix module composition over a custom framework.
+Group configuration by workstation feature. Keep each feature's shared intent, platform translations and tests together, with explicit entry points and dependencies. Machine definitions select features and hold identity, hardware and explicit exceptions. Use native module imports and enable options so an application can be selected on one host without changing the other. Put the application's installation, managed configuration and service ownership in its feature; keep unrelated apps out of shared modules. Select desktop features separately from applications so changing the app list never replaces the running desktop. A common configuration does not imply a common activation. Enforce feature boundaries and shared-action coverage with deterministic checks rather than relying only on agent instructions. Prefer native Nix module composition over a custom framework.
+
+For the desktop lab, use `desktop-lab` and the shared desktop modules without
+the tower app selection. See the [local VM runbook](desktop-lab.md). Leave the
+physical tower on GNOME/GDM; do not activate either Home Manager or NixOS there.
+Evaluate the tower profile separately: the `uttunul-apps` check guards its
+boundaries. The standalone Home Manager profile is distinct from the full
+system candidate, which is not the deployment path. Any future tower activation
+needs a separate user decision. If Hyprlock needs PAM there, audit the minimal
+companion change separately: build against the installed system and compare GDM,
+SSH and kernel before considering application. Do not activate the full candidate.
 
 Local skills must route requests to the owning feature, explain platform exceptions, and cover verification, updates, activation and failure diagnosis. Update existing owners before adding skills for distinct operations. Keep operational references beside the owning skill. Write instructions against actual implemented commands and paths; planning requirements do not imply those mechanisms already exist. Verify generated configurations for both platforms and runtime behavior on each affected machine, without treating activation on one as activation on both.
 

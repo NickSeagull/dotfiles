@@ -1,0 +1,101 @@
+--- a/include/modules/hyprland/submap.hpp
++++ b/include/modules/hyprland/submap.hpp
+@@ -20,6 +20,8 @@
+ 
+  private:
+   auto parseConfig(const Json::Value&) -> void;
++  void initializeSubmap();
++  void setSubmap(const std::string& name);
+   void onEvent(const std::string& ev) override;
+ 
+   std::mutex mutex_;
+@@ -28,6 +30,7 @@
+   std::string submap_;
+   std::string icon_;
+   std::string prev_submap_;
++  bool received_submap_event_ = false;
+   bool always_on_ = false;
+   std::string default_submap_ = "Default";
+   std::unordered_map<std::string, std::string> icons_;
+--- a/src/modules/hyprland/submap.cpp
++++ b/src/modules/hyprland/submap.cpp
+@@ -11,16 +11,6 @@
+   label_.hide();
+   ALabel::update();
+ 
+-  // Displays widget immediately if always_on_ assuming default submap
+-  // Needs an actual way to retrieve current submap on startup
+-  if (always_on_) {
+-    submap_ = default_submap_;
+-    label_.get_style_context()->add_class(submap_);
+-  }
+-
+-  // register for hyprland ipc
+-  m_ipc.registerForIPC("submap", this);
+-
+   if (config["icons"].isObject()) {
+     const Json::Value& icons = config["icons"];
+ 
+@@ -32,6 +22,10 @@
+       }
+     }
+   }
++
++  // Subscribe before reading the initial state, so transitions aren't missed.
++  m_ipc.registerForIPC("submap", this);
++  initializeSubmap();
+ }
+ 
+ Submap::~Submap() {
+@@ -80,6 +74,29 @@
+   ALabel::update();
+ }
+ 
++void Submap::initializeSubmap() {
++  Json::Value reply;
++  try {
++    reply = m_ipc.getSocket1JsonReply("submap");
++  } catch (const std::exception& e) {
++    spdlog::debug("Could not read initial Hyprland submap: {}", e.what());
++  }
++
++  std::lock_guard<std::mutex> lg(mutex_);
++  if (received_submap_event_) {
++    return;
++  }
++  const auto name = reply.isString() ? reply.asString() : "";
++  setSubmap(name == "default" ? "" : name);
++}
++
++// Called with mutex_ held, both for the startup snapshot and live events.
++void Submap::setSubmap(const std::string& name) {
++  submap_ = name.empty() && always_on_ ? default_submap_ : name;
++  const auto icon = icons_.find(name);
++  icon_ = icon == icons_.end() ? "" : icon->second;
++}
++
+ void Submap::onEvent(const std::string& ev) {
+   std::lock_guard<std::mutex> lg(mutex_);
+ 
+@@ -92,19 +109,8 @@
+     spdlog::warn("hyprland submap received malformed event: {}", ev);
+     return;
+   }
+-  auto submapName = ev.substr(separator + 2);
+-
+-  submap_ = submapName;
+-
+-  if (!icons_[submap_].empty()) {
+-    icon_ = icons_[submap_];
+-  } else {
+-    icon_ = "";
+-  }
+-
+-  if (submap_.empty() && always_on_) {
+-    submap_ = default_submap_;
+-  }
++  received_submap_event_ = true;
++  setSubmap(ev.substr(separator + 2));
+ 
+   spdlog::debug("hyprland submap onevent with {}", submap_);
+ 

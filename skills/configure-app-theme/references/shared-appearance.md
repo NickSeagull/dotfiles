@@ -10,11 +10,13 @@ Apply the identity to Ghostty, Neovim, the custom textual Rust launcher, and oth
 
 Shared intent belongs in the feature's Nix source with small app/platform translations. A theme port is an implementation choice, not a reason to change editors or launchers. Inspect official ports first; vet community ports or adapt supported color roles when necessary. Do not silently substitute a different palette when coverage is incomplete.
 
+GTK theme settings alone do not set the dark appearance of libadwaita apps such as Nautilus. The Linux desktop profile may manage exactly one dconf preference for appearance: `org/gnome/desktop/interface` → `color-scheme = "prefer-dark"`, following [Omarchy's GNOME theme integration](https://github.com/basecamp/omarchy/blob/c0019dd/bin/omarchy-theme-set-gnome). This is a per-user setting, not a Hyprland-only setting: if the profile is deployed on the tower, it will also affect GNOME apps that honor it for that user. The tower profile is not being activated in this rollout; no other dconf preferences or GNOME services are managed by it.
+
 ## Fonts and legibility
 
-Use [OpenMono Nerd](https://github.com/anomalyco/openmono), family name `OpenMono Nerd`, for Ghostty, code displayed in the terminal, and the textual launcher. Keep code ligatures enabled. Preserve native fonts for general application interfaces. Pin the font through Nix; a release, package or derivation remains an execution choice.
+Use [OpenMono Nerd](https://github.com/anomalyco/openmono), family name `OpenMono Nerd`, for Ghostty, code displayed in the terminal, and the textual launcher. Keep code ligatures enabled. Preserve native fonts for general application interfaces. `config/ghostty/openmono-nerd.nix` pins the upstream release and preserves the included licenses. `config/ghostty/default.nix` selects the exact family and the bundled Shades Of Purple palette with overrides for the original editor background and selection contrast. On macOS, Home Manager owns the native config link and Homebrew still owns the Ghostty app. On Linux, use the Home Manager Ghostty module.
 
-Preserve the preference for large text. Ghostty's existing configured size 24 is a starting point, not a universal cross-platform pixel specification. Match comfortable perceived size across display scale factors. Verify Spanish accents, English, Cyrillic, Nerd Font icons, operator ligatures, column alignment, and actual application rendering without clipping or faint essential text.
+Preserve the preference for large text. Ghostty's source selects 16 on Linux and 24 on macOS; neither is a universal cross-platform pixel specification. Match comfortable perceived size across display scale factors. Verify Spanish accents, English, Cyrillic, Nerd Font icons, operator ligatures, column alignment, and actual application rendering without clipping or faint essential text.
 
 ## Session-local terminal appearance
 
@@ -22,11 +24,19 @@ The desktop stays dark. Provide manual light/dark selection for an individual te
 
 Separate emulator colors from application colors. Terminal OSC sequences can change a session's foreground, background, cursor and indexed palette over SSH, but truecolor applications may paint independent colors. Termux implements OSC color set/query/reset operations. Verify the installed client's behavior and coordinate shell tools and Neovim with the selected session appearance. Do not claim every running TUI automatically follows a terminal palette change.
 
+Herdr keeps `theme.name = "terminal"` and `auto_switch = false` so its interface follows the attached terminal, not the server's desktop. Linux adds only `theme.custom.surface_dim = "reset"`: Herdr uses the terminal's default foreground for the active tab label and other foreground uses of that token, and the default background where the token is used as a background. This is not a fixed palette or an ANSI palette change; the Mac configuration is unchanged. After managing the file, validate with `herdr config check` and apply with `herdr server reload-config` without restarting sessions. Herdr 0.9.4 documents a resize or `SIGWINCH` to the attached client, not the server, to reread OSC palette changes that do not send an appearance notification. That behavior still needs verification in the actual Termux client.
+
 Keep the control session-scoped and reversible, preserving the prior client appearance when appropriate. Do not write global Termux color preferences or shared host configuration as the session toggle. Command names, session state, light preset and application refresh mechanics are delegated implementation choices. Test two simultaneous SSH sessions with opposite modes and check that switching one does not change the other or the desktop. Test reconnect/reset behavior and clearly report clients or running applications that cannot follow safely. This agreement does not authorize provisioning or taking over the tablet.
 
 ## Static wallpaper and effects
 
 Use the same static abstract artwork on both hosts, based on the [NeoHaskell hero relief](https://neohaskell.org/images/home/hero-relief.webp): angular beveled violet/magenta forms and a luminous cyan channel, with dark breathing room. Produce wallpaper artwork rather than a webpage screenshot, with no text or logo. Adapt crops or resolution for each display while preserving the same scene and aspect ratio without stretching. The composition and exports are execution work; verify source licensing/reuse rights before publication.
+
+The Linux profile renders the static asset declaratively and applies it with
+Swaybg via `workstation-wallpaper.service`, scoped to `hyprland-session.target`.
+Swaybg uses Wayland shared-memory buffers rather than requiring a GBM render
+node in the VM; it replaces the proposed Hyprpaper path. Inspect the active
+generation and service when checking the running wallpaper.
 
 Manage the accepted asset and its native application through Nix/Home Manager. Preserve this deliberate common choice instead of reinstating old wallpaper artwork or its obsolete enforcement mechanism. No video wallpaper, animated-background application, scheduled rotation or dynamic wallpaper service is required. This supersedes the briefly considered video option.
 
@@ -34,13 +44,24 @@ Use opaque working surfaces, small window gaps, brief animations and no blur or 
 
 ## Shared desktop bar
 
-Use SketchyBar at the top on macOS and Waybar at the top on NixOS. Follow the [macOS-first adaptation policy](../../consult-omarchy/references/adaptation.md#design-shared-desktop-interfaces-on-macos-first): design with SketchyBar and AeroSpace as the reference, then match the layout and interactions in Waybar. Keep the native Mac menu bar on automatic hide. Keep the native Dock on the left at minimum size with automatic hide. Caelestia is not the reference.
+For this rollout, [verify Hyprland first](../../consult-omarchy/references/adaptation.md#design-the-desktop-on-hyprland-first).
+The implemented Hyprland profile uses a top Waybar: active workspace and visible
+**Aplicaciones** at left, mode/submode only while active, clock at right. Omit
+permanent tray, window titles, extra widgets and any unverified update indicator.
+App discovery uses Fuzzel's desktop entries; use native UI fonts for the bar and
+OpenMono Nerd for Fuzzel. The workspace number refers to the same ten global
+workspaces. If the bar offers selection, focus the workspace's owning monitor
+without moving it. The mode indicator must not steal focus.
 
-Show the active workspace number at the left. Show the desktop mode or submode name only while it is active. Put the clock and pending-update indicator at the right. Omit a permanent tray, window titles, and extra widgets from the initial bar. The mode indicator must be readable where the user is working and must not steal focus. The workspace number refers to the same ten global workspaces, not a separate set per monitor. If the bar offers a workspace selector, selecting a workspace focuses its owning monitor instead of moving it.
+SketchyBar/AeroSpace translation is pending. Preserve the native Mac menu bar on
+automatic hide and Dock at minimum size, left and automatically hidden. Caelestia
+is not the reference. The [update policy](../../consult-omarchy/references/agent-operated-updates.md#notify-without-installing)
+owns update detection. A future indicator uses the same action on both bars:
+opening it shows pending updates without installing. Keep last confirmed pending
+information distinct from a new check that failed to verify it. Only explicit
+`sysupdate` starts an update on that machine.
 
-Use the same update action on both bars. Opening the indicator shows what is pending without starting an update. The explicit `sysupdate` action starts the update on that machine. Keep last confirmed pending information distinct from a new check that could not verify it. The [update policy](../../consult-omarchy/references/agent-operated-updates.md#notify-without-installing) owns detection and scheduling.
-
-Keep Notification Center and Focus native on macOS. Use SwayNotificationCenter as the dedicated notification daemon on NixOS, separate from Waybar. Provide dismissible recent local history and Do Not Disturb, with keyboard access. Incoming notices do not take focus. Verify that an ordinary notice during fullscreen gaming is recoverable in history without interrupting play. Test the actual macOS menu reveal, notch, monitor changes, and fullscreen behavior instead of assuming it matches Wayland. Preserve SIP, native accessibility, and the standalone app launcher.
+Keep Notification Center and Focus native on macOS. Use SwayNotificationCenter as the dedicated notification daemon on NixOS, separate from Waybar. Provide dismissible recent local history and Do Not Disturb, with keyboard access. Incoming notices do not take focus. A fullscreen notice must remain recoverable in history without interrupting play. Test that requirement in the live session; do not claim it is met without runtime evidence. Test the actual macOS menu reveal, notch, monitor changes, and fullscreen behavior instead of assuming it matches Wayland. Preserve SIP, native accessibility, and the standalone app launcher.
 
 ## Zsh prompt
 

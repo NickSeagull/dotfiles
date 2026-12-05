@@ -1,10 +1,34 @@
 # Compare live workstation screenshots
 
-1. Identify the shared visual behavior under test. Use macOS as the design reference. Check the [accepted appearance and platform exceptions](../../configure-app-theme/references/shared-appearance.md) before treating a native difference as a regression.
-2. Prepare equivalent scenes using test text, applications and display conditions. For example, open a neutral terminal in workspace 3 and enter desktop mode. Compare the workspace number and mode name on the left and the clock and update area on the right. Exit desktop mode on each host to check that the mode label clears. Check keyboard focus separately; a still image cannot show whether it moved.
-3. Capture the local scene and request a fresh screen or window capture from the other host through an authorized private connection. Capture the active graphical session, not a headless substitute. Check the Mac-to-tower and tower-to-Mac paths during rollout. Record the host, active revision, capture time, display and scale for each image. If the remote session, network or capture permission prevents a useful image, record the reason and leave visual parity pending.
-4. Open both images and compare layout, hierarchy, contrast, readable text and the relevant UI states. Compare behavior and perceived size, not raw pixel counts across different display scales. Record any supported platform exception and the result of the check.
-5. Keep screenshots private under ignored `.agents-state/`. Use only the test surface, without credentials, private messages, open work, or other personal content. Do not upload screenshots by default. A capture does not authorize unlocking a session, bypassing native consent, opening a public service, copying private keys, or changing the other host's configuration.
+1. Verify Hyprland in the [local `desktop-lab` VM](../../consult-omarchy/references/desktop-lab.md) first; do not capture the physical tower during this trial. Use the [accepted appearance
+   and native exceptions](../../configure-app-theme/references/shared-appearance.md).
+   Compare against an official Omarchy image, recording the URL, source revision
+   or date when available, and limits if its version or scale differs. Source
+   inspection and recreated Omarchy images are not visual comparisons.
+2. Prepare synthetic scenes: empty desktop; Fuzzel with Ghostty and Herdr;
+   test terminal plus another app; desktop and resize modes; notification center
+   with synthetic text. Verify the mode label clears on return to typing. Capture
+   only prepared surfaces; close only fixtures and restore the prior focus.
+3. Have the authorized operator capture new images of the active graphical
+   session, not a headless substitute. Label VM images as guest evidence, not tower or GPU validation. Record host, source revision, active
+   generation, capture time, resolution, scale, and scenario for each image. If
+   access, session state, or permissions prevent capture, leave it unverified.
+4. Open the actual images. Compare hierarchy, alignment, density, focus cues,
+   contrast, legibility, clipping, and app discovery. Report defects by image and
+   scene. Check interaction separately: a still image cannot prove focus changes,
+   launch/reset behavior, or notification handling. Recapture changed scenes
+   after corrections; report built, active, exercised and visually reviewed
+   separately.
+5. Keep screenshots private under ignored `.agents-state/`. Include no credentials,
+   endpoints, private titles, messages, or open work. Do not upload screenshots
+   by default. Capture does not authorize unlocking a session, bypassing native
+   consent, creating a public listener, or changing the other host.
+6. After Mac translation and separately authorized physical-host activation,
+   capture equivalent scenes from both active physical hosts.
+   Compare perceived size rather than raw pixels and record accepted macOS
+   exceptions, including native Notification Center/Focus, menu reveal, Dock,
+   notch and fullscreen. Keep SIP and native accessibility. One platform's
+   capture does not establish parity.
 
 ## Document the deployed capture path
 

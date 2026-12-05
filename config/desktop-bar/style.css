@@ -1,0 +1,44 @@
+@define-color ground #2d2b55;
+@define-color edge #1e1e3f;
+@define-color text #faf8f8;
+@define-color selection #b362ff;
+@define-color mode #fad000;
+
+window#waybar {
+  background-color: @ground;
+  color: @text;
+  border-bottom: 1px solid @edge;
+  font-size: 15px;
+}
+
+#workspaces button,
+#custom-apps,
+#submap,
+#clock {
+  margin: 4px 3px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+
+#workspaces button,
+#custom-apps {
+  background: @edge;
+  color: @text;
+  border: 0;
+  box-shadow: none;
+  text-shadow: none;
+  min-height: 0;
+}
+
+#workspaces button:hover,
+#workspaces button:focus,
+#custom-apps:hover {
+  background: @selection;
+  color: @edge;
+}
+
+#submap {
+  background-color: @mode;
+  color: @edge;
+  font-weight: bold;
+}

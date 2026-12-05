@@ -23,13 +23,36 @@ in
   imports = [
     ../../config/agent-skills
     ../../config/codex
+    ../../config/development
+    ../../config/ghostty
+    ../../config/herdr
+    ../../config/nvim
     ../../config/orca
+    ../../config/shell
     ../../config/wallpaper.nix
   ];
 
   home.username = "nick";
   home.homeDirectory = "/Users/nick";
   home.stateVersion = "26.05";
+
+  programs.zsh = {
+    # The local .zprofile runs brew shellenv before .zshrc. Use the same
+    # direnv as the hook without moving the whole Nix profile ahead of Brew.
+    initContent = let
+      direnvBin = dirOf (lib.getExe config.programs.direnv.package);
+    in ''
+      path=("${direnvBin}" "''${(@)path:#${direnvBin}}")
+    '';
+    envExtra = ''
+      export PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+    '';
+    completionInit = ''
+      fpath=("$HOME/.docker/completions" $fpath)
+      autoload -Uz compinit
+      compinit
+    '';
+  };
 
   home.packages = [
     # Bartender 6 supports macOS 26; nixpkgs' older download URL returns 404.
@@ -42,18 +65,12 @@ in
         hash = "sha256-anIvq/M0/LcnRfVcOq0F7LWx5NSNVyqjfpWfmC/XmkY=";
       };
     }))
-    # Runtime for LazyVim tools installed through Mason (e.g. npm-based servers).
-    pkgs.nodejs
   ];
   home.file = {
     ".local/bin/egregorectl" = {
       source = pkgs.writeShellScript "egregorectl" ''
         exec ${pkgs.python3}/bin/python3 ${lib.escapeShellArg "${config.home.homeDirectory}/egregoreOS/bin/egregorectl"} "$@"
       '';
-      force = true;
-    };
-    "Library/Application Support/com.mitchellh.ghostty/config.ghostty" = {
-      source = ../../config/ghostty/config.ghostty;
       force = true;
     };
     ".codex/skills/activate-darwin" = {
@@ -73,64 +90,10 @@ in
     };
   };
 
-  programs.gh = {
-    enable = true;
-    gitCredentialHelper.enable = true;
-  };
+  programs.git.settings.credential = lib.genAttrs [ "https://dev.azure.com" "https://*.visualstudio.com" ] (_: {
+    # Reset inherited helpers so Azure tokens never enter another helper's store.
+    helper = [ "" azureCredentialHelper ];
+    useHttpPath = true;
+  });
 
-  programs.git = {
-    enable = true;
-    settings = {
-      user = {
-        name = "Nick Seagull";
-        email = "github@nickseagull.dev";
-      };
-      credential = lib.genAttrs [ "https://dev.azure.com" "https://*.visualstudio.com" ] (_: {
-        # Reset inherited helpers so Azure tokens never enter another helper's store.
-        helper = [ "" azureCredentialHelper ];
-        useHttpPath = true;
-      });
-    };
-  };
-
-  programs.fd.enable = true;
-  programs.ripgrep.enable = true;
-  programs.lazygit.enable = true;
-
-  xdg.configFile = {
-    "git/config".force = true;
-    "herdr/config.toml" = {
-      source = ../../config/herdr/config.toml;
-      force = true;
-    };
-    "herdr-nvim/config.toml" = {
-      source = ../../config/herdr-nvim/config.toml;
-      force = true;
-    };
-    "nvim/spell/es.utf-8.spl" = {
-      source = pkgs.fetchurl {
-        url = "https://ftp.nluug.nl/pub/vim/runtime/spell/es.utf-8.spl";
-        hash = "sha256-ljY3rJJc+KUb8gf6w5LWtMaXlXEdzC1ICbeIRq42e+M=";
-      };
-      force = true;
-    };
-    "nvim/spell/ru.utf-8.spl" = {
-      source = pkgs.fetchurl {
-        url = "https://ftp.nluug.nl/pub/vim/runtime/spell/ru.utf-8.spl";
-        hash = "sha256-6y0714ogILMLzAp8/r2s6/t6QnWBEU9muIpXeubaxU0=";
-      };
-      force = true;
-    };
-    "nvim/init.lua" = {
-      text = ''
-        require("config.lazy")
-      '';
-      force = true;
-    };
-    "nvim/lua" = {
-      source = ../../config/nvim/lua;
-      recursive = true;
-      force = true;
-    };
-  };
 }

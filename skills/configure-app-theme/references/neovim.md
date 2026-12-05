@@ -1,32 +1,37 @@
 # Ghostty and Neovim appearance
 
 Apply [Shared workstation appearance](shared-appearance.md) for the accepted
-Shades of Purple target and the session-local light exception. The current
-GitHub Dark deployment is historical implementation, not target authority.
-Verify actual theme support and palette coverage before migrating; do not retain
-GitHub Dark or revive Cyberdream/scarlet as an implicit fallback.
+Shades of Purple target and the session-local light exception. Do not retain
+GitHub Dark or revive Cyberdream/scarlet as implicit fallbacks.
 
-Ghostty should be fully opaque (`background-opacity = 1`). Neovim now uses a
-solid theme background (`options.transparent = false`), replacing the earlier
-terminal-transparency preference. Keep hidden and ignored Snacks paths readable
-by linking their highlight groups to `Normal`.
+Ghostty should be fully opaque (`background-opacity = 1`). Neovim uses the
+pinned `necrogoru/shades-of-purple.nvim` port, loaded through its
+`:colorscheme shades-of-purple` entry point. The port provides the original
+`#2D2B55` editor ground, `#1E1E3F` dark surface and `#FAD000` cursor accent.
+`config/nvim/lua/plugins/theme.lua` applies local contrast adjustments on that
+scheme's `ColorScheme` event and links the hidden and ignored Snacks path
+highlights to `Normal`. The existing Mac Home Manager links are the config
+owner; changes to Linux installation and session-local light mode are separate.
 
-Home Manager owns both configs. Keep lazy.nvim's bootstrap install colorscheme
-aligned with LazyVim's selected colorscheme. When replacing the existing plugin,
-verify that lazy.nvim resolves the new plugin's actual setup module rather than
-keeping the old plugin's identity.
+Keep lazy.nvim's bootstrap install colorscheme aligned with LazyVim's selected
+colorscheme; `habamax` is the bootstrap fallback when the port isn't installed.
+For offline artifact checks, see `config/nvim/tests/shades-of-purple.lua`. It
+runs the pinned source with a fake highlight API, not a Neovim UI or session.
+Use an isolated HOME and `XDG_CONFIG_HOME`/`XDG_DATA_HOME` and provide an extracted
+copy of the port at the exact commit from `lua/plugins/theme.lua` as the test's
+single argument.
 
-After activation, install the declared plugin through lazy.nvim and verify
-`vim.g.colors_name` matches the selected target and `Normal` has an explicit
-background appropriate to this session's dark/light selection.
-Refresh existing Neovim servers through RPC, adding the newly installed plugin
-to the runtime path and applying the activated theme spec before selecting the
-colorscheme. Refresh lualine using the automatic theme, removing any in-memory
-scarlet override left by the old spec. Preserve buffers and sessions.
+After an authorized activation, install the declared plugin through lazy.nvim.
+Verify `vim.g.colors_name`, the explicit `Normal` background, selection, the
+statusline, and the actual Snacks explorer. `:colorscheme shades-of-purple`
+reapplies the local highlights once the activated spec's `init` has run. Do
+not assume Neovim servers that predate the change have loaded that spec or
+plugin. Preserve buffers and sessions; do not restart persistent Neovim servers
+just to apply appearance.
 
 Validate Ghostty with `ghostty +validate-config`; inspect its effective theme
 and opacity with `ghostty +show-config`. Reload its configuration without
-quitting the app. A successful CLI check proves config parsing, not that an
-existing GUI window has reloaded.
+quitting the app when authorized. A successful CLI check proves config parsing,
+not that an existing GUI window has reloaded.
 
-Upstream: https://github.com/projekt0n/github-nvim-theme
+Palette reference: [Ahmad Awais's original theme](https://github.com/ahmadawais/shades-of-purple-vscode/blob/e8eb49f33e5db05ceba6677367b33ddb27ad821c/themes/shades-of-purple-color-theme.json).
